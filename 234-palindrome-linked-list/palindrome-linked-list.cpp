@@ -3,18 +3,20 @@ class Solution {
 public:
     bool isPalindrome(ListNode* head) {
 
-        ListNode* slow = head;
-        ListNode* fast = head;
+        // Step 1: Copy original linked list
+        ListNode* copyHead = new ListNode(head->val);
+        ListNode* temp = head->next;
+        ListNode* copyTail = copyHead;
 
-        // Find middle
-        while (fast != NULL && fast->next != NULL) {
-            slow = slow->next;
-            fast = fast->next->next;
+        while (temp != NULL) {
+            copyTail->next = new ListNode(temp->val);
+            copyTail = copyTail->next;
+            temp = temp->next;
         }
 
-        // Reverse second half
+        // Step 2: Reverse copied linked list
         ListNode* prev = NULL;
-        ListNode* curr = slow;
+        ListNode* curr = copyHead;
 
         while (curr != NULL) {
             ListNode* nextNode = curr->next;
@@ -23,11 +25,11 @@ public:
             curr = nextNode;
         }
 
-        // Compare both halves
+        // Step 3: Compare both linked lists
         ListNode* p1 = head;
         ListNode* p2 = prev;
 
-        while (p2 != NULL) {
+        while (p1 != NULL && p2 != NULL) {
             if (p1->val != p2->val) {
                 return false;
             }
