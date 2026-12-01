@@ -29,7 +29,7 @@ public:
 
     ListNode* merge(ListNode* l1, ListNode* l2) {
 
-        ListNode dummy(0);
+        ListNode dummy;//(0);
         ListNode* temp = &dummy;
 
         while(l1 != NULL && l2 != NULL) {
